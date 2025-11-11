@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pixaverse</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="left-section">
+      <div class="title-block">
+        <h1 id="adminLink" class="site-title">Pixaverse</h1>
+        <p class="caption">Universe of Wallpapers</p>
+      </div>
+
+      <button id="menuBtn" class="icon-btn" aria-label="Open filters">☰</button>
+      <button id="uploadBtn" class="primary-btn hidden-btn">Upload</button>
+      <button id="lockBtn" class="icon-btn hidden-btn" title="Lock admin">🔒</button>
+    </div>
+
+    <div class="right-section">
+      <input id="searchInput" class="search" type="text" placeholder="Search by category">
+    </div>
+  </header>
+
+  <!-- Filters Menu -->
+  <nav id="menu" class="side-menu" aria-hidden="true">
+    <div class="menu-columns">
+      <div class="menu-section">
+        <h4>Categories</h4>
+        <ul id="categoryList">
+          <li class="category-item" data-category="all">All</li>
+          <li class="category-item" data-category="nature">Nature</li>
+          <li class="category-item" data-category="architecture & cityscape">Architecture & Cityscape</li>
+          <li class="category-item" data-category="cars & bikes">Cars & Bikes</li>
+          <li class="category-item" data-category="art & abstract">Art & Abstract</li>
+          <li class="category-item" data-category="anime">Anime</li>
+          <li class="category-item" data-category="gaming">Gaming</li>
+          <li class="category-item" data-category="space">Space</li>
+          <li class="category-item" data-category="quotes & motivation">Quotes & Motivation</li>
+          <li class="category-item" data-category="minimal & asthetic">Minimal & Asthetic</li>
+          <li class="category-item" data-category="cartoon">Cartoon</li>
+          <li class="category-item" data-category="sports & entertainment">Sports & Entertainment</li>
+          <li class="category-item" data-category="dark">Dark</li>
+          <li class="category-item" data-category="animals">Animals</li>
+          <li class="category-item" data-category="tech & ai">Tech & AI</li>
+          <li class="category-item" data-category="flowers">Flowers</li>
+          <li class="category-item" data-category="vintage">Vintage</li> 
+        </ul>
+      </div>
+
+      <div class="menu-section">
+        <h4>Ratios</h4>
+        <ul id="ratioList">
+          <li class="ratio-item" data-ratio="all">All</li>
+          <li class="ratio-item" data-ratio="mobile">Mobile</li>
+          <li class="ratio-item" data-ratio="tablet">Tablet</li>
+          <li class="ratio-item" data-ratio="laptop & pc">Laptop's & PC's</li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section id="wallpapers" class="wallpapers">
+      <div class="empty">No Wallpapers Uploaded Yet</div>
+    </section>
+  </main>
+
+  <!-- Template -->
+  <template id="cardTmpl">
+    <article class="card">
+      <div class="card-thumb"><img alt=""></div>
+      <div class="card-body">
+        <div class="meta">
+          <div class="title"></div>
+          <div class="badge"></div>
+        </div>
+        <div class="submeta"></div>
+      </div>
+    </article>
+  </template>
+
+  <!-- Category & Ratio popup -->
+  <div id="uploadPopup" class="popup hidden">
+    <div class="popup-content">
+      <h3>Select category and ratio</h3>
+      <select id="popupCategory">
+        <option value="">-- Choose Category --</option>
+        <option value="nature">Nature</option>
+        <option value="architecture & cityscape">Architecture & Cityscape</option>
+        <option value="cars & bikes">Cars & Bikes</option>
+        <option value="art & abstract">Art & Abstract</option>
+        <option value="animals">Animals</option>
+        <option value="anime">Anime</option>
+        <option value="gaming">Gaming</option>
+        <option value="space">Space</option>
+        <option value="quotes & motivation">Quotes & Motivation</option>
+        <option value="minimal & asthetic">Minimal & Asthetic</option>
+        <option value="cartoon">Cartoon</option>
+        <option value="sports & entertainment">Sports & Entertainment</option>
+        <option value="dark">Dark</option>
+        <option value="flowers">Flowers</option>
+        <option value="vintage">Vintage</option>
+        <option value="tech & ai">Tech & AI</option>
+      </select>
+      <select id="popupRatio">
+        <option value="">-- Choose Ratio --</option>
+        <option value="mobile">Mobile</option>
+        <option value="tablet">Tablet</option>
+        <option value="laptop & pc">Laptop's & PC's</option>
+      </select>
+      <div class="popup-actions">
+        <button id="popupCancel">Cancel</button>
+        <button id="popupOk">OK</button>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+  import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-storage.js";
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
